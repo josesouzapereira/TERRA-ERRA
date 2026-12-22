@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-gl">
+<head>
+<meta charset="utf-8">
+<title>Terra erra, atlas do que se move</title>
+<meta name="description" content="Dentro de TERRA tem ERRA. Um atlas do planeta que não para quieto, do mais lento ao mais rápido, com um globo 3D feito de dados reais.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Terra erra, atlas do que se move">
+<meta property="og:description" content="Dentro de TERRA tem ERRA. Um atlas do planeta que não para quieto.">
+<meta property="og:image" content="https://raw.githubusercontent.com/josesouzapereira/TERRA-ERRA/main/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2c70">
+<link rel="icon" type="image/png" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<script>document.documentElement.classList.remove('sem-gl')</script>
+<link rel="stylesheet" href="fonte.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pula" href="#indice">Pular para o índice de lugares</a>
+<canvas id="tela" aria-hidden="true"></canvas>
+
+<div class="moldura" aria-hidden="true"><i class="m-c"><b></b></i><i class="m-b"><b></b></i><i class="m-e"><b></b></i><i class="m-d"><b></b></i></div>
+
+<span id="saida" class="etiqueta" aria-hidden="true"></span>
+<header class="topo">
+  <button id="freio" type="button" aria-pressed="true"><span class="tecla" aria-hidden="true">T</span><span class="dica some">Tire o T e tudo solta</span></button>
+  <button id="abre-legenda" type="button" aria-expanded="false" aria-controls="legenda"><span id="vel">Legenda</span><i aria-hidden="true"></i></button>
+</header>
+
+<nav id="legenda" aria-label="Legenda: as folhas do atlas, da mais lenta à mais rápida" hidden>
+  <ol></ol>
+  <button id="fecha-legenda" type="button">Fechar</button>
+</nav>
+
+<main>
+<section class="cena" id="capa" aria-labelledby="t-capa"><div class="folha">
+  <h1 class="titulo" id="t-capa"><span>TERRA</span> <span>erra</span></h1>
+  <div class="cx cx-capa" data-de="-1" data-ate="0.62">
+    <p>Planeta vem do grego <i>planétes</i>, errante. Este atlas corrige o que parece parado, do mais lento ao mais rápido.</p>
+    <a class="botao" href="#everest" data-filme>Folhear sozinho</a><span class="ou">ou role a página</span>
+  </div>
+</div></section>
+
+<section class="cena" id="everest" aria-labelledby="t-everest"><div class="folha">
+  <h2 class="titulo" id="t-everest">Neverest</h2>
+  <p class="cx errata" data-de="0" data-ate="0.4">Onde se lê <s>Everest</s>, <span class="j">leia-se</span> <b>Neverest</b>.</p>
+  <div class="cx info" data-de="0.46" data-ate="2">
+    <p class="medida"><strong>2 mm</strong> por ano</p>
+    <p>A montanha mais alta do mundo não descansa. A Índia continua empurrando a Ásia, e o GPS mostra o topo subindo uns dois milímetros a cada ano.</p>
+    <p class="mais">São 8.848,86 m acima do mar. Do pé ao topo, quem ganha é o Mauna Kea, no Havaí: mais de 10.200 m, a maior parte debaixo d’água. E o pico mais longe do centro da Terra é o Chimborazo, no Equador.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="filme" aria-labelledby="t-filme"><div class="folha">
+  <h2 class="titulo" id="t-filme">Terra filme</h2>
+  <p class="cx errata" data-de="0" data-ate="0.2">Onde se lê terra <s>firme</s>, <span class="j">leia-se</span> terra <b>filme</b>.</p>
+  <div class="cx info" data-de="0.24" data-ate="0.5">
+    <p class="medida"><strong>3,5 cm</strong> por ano</p>
+    <p>É quanto o Recife se afasta da África, quase o ritmo de unha crescendo. Role e a fita volta: o contorno fica onde o mapa de hoje manda, a terra sai de registro.</p>
+  </div>
+  <div class="cx fita" data-de="0.24" data-ate="2" aria-live="off">
+    <p class="medida"><strong id="idade">Há 200</strong> <span id="idade-u">milhões de anos</span></p>
+    <p id="epoca">Pangeia. Dava para ir a pé do Recife a Camarões, se já existisse gente, Recife ou Camarões.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="gelo" aria-labelledby="t-gelo"><div class="folha">
+  <h2 class="titulo" id="t-gelo">Degelo</h2>
+  <p class="cx errata" data-de="0" data-ate="0.24">Onde se lê <s>gelo</s>, <span class="j">leia-se</span> <b>degelo</b>.</p>
+  <div class="cx info" data-de="0.28" data-ate="0.6">
+    <p class="medida"><strong>46 m</strong> por dia</p>
+    <p>Gelo parado não existe, ele escorre. A geleira Jakobshavn, na Groenlândia, foi medida nesse passo no verão de 2012. E some: a Antártida perde 135 bilhões de toneladas por ano, a Groenlândia, o dobro disso.</p>
+  </div>
+  <div class="cx nivel" data-de="0.64" data-ate="2">
+    <p class="medida"><strong id="nivel">+65 m</strong> de mar</p>
+    <p>É a conta se o gelo dos dois polos derretesse inteiro: 65 metros a mais. O Amazonas vira golfo. Belém, Porto Alegre e Buenos Aires saem do mapa.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="corrente" aria-labelledby="t-corrente"><div class="folha">
+  <h2 class="titulo" id="t-corrente">Corre, gente</h2>
+  <p class="cx errata" data-de="0" data-ate="0.3">Onde se lê <s>corrente</s>, <span class="j">leia-se</span> <b>corre, gente</b>.</p>
+  <div class="cx info" data-de="0.34" data-ate="0.62">
+    <p class="medida"><strong>9 km/h</strong></p>
+    <p>O mar tem rios dentro. A Corrente do Golfo chega a passo de corrida e carrega mais água que todos os rios do mundo somados. As linhas são correntes medidas por satélite.</p>
+  </div>
+  <div class="cx info" data-de="0.66" data-ate="2">
+    <p class="medida"><strong>28.800</strong> <span>patos e companhia</span></p>
+    <p>Em janeiro de 1992 um navio perdeu no Pacífico um contêiner de bichinhos de banheira. Antes do fim do ano os primeiros já estavam no Alasca. Viraram pesquisa: ajudaram a acertar os modelos de corrente.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="ave" aria-labelledby="t-ave"><div class="folha">
+  <h2 class="titulo" id="t-ave">Nave</h2>
+  <p class="cx errata" data-de="0" data-ate="0.24">Onde se lê <s>ave</s>, <span class="j">leia-se</span> <b>nave</b>.</p>
+  <div class="cx info" data-de="0.28" data-ate="2">
+    <p class="medida"><strong id="voo">13.560 km</strong> <span id="voo-d">em 11 dias e uma hora</span></p>
+    <p>Em outubro de 2022, uma ave de cinco meses, um fuselo, saiu do Alasca e só desceu na Tasmânia: 13.560 km em 11 dias e uma hora, a 51 km/h de média, sem parar para comer nem beber.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="vento" aria-labelledby="t-vento"><div class="folha">
+  <h2 class="titulo" id="t-vento">Fera</h2>
+  <p class="cx errata" data-de="0" data-ate="0.3">Onde se lê <s>atmosfera</s>, <span class="j">leia-se</span> <b>fera</b>.</p>
+  <div class="cx info" data-de="0.34" data-ate="2">
+    <p class="medida"><strong>408 km/h</strong></p>
+    <p>Foi a rajada na ilha Barrow, na Austrália, em 10 de abril de 1996: a mais forte já medida fora de um tornado.</p>
+    <p class="mais">Estas linhas são vento de verdade, a uns 10 km de altura, na madrugada de 22 de dezembro de 2026. A corrente de jato passava de 399 km/h no Pacífico Norte.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="fuso" aria-labelledby="t-fuso"><div class="folha">
+  <h2 class="titulo" id="t-fuso">Confuso</h2>
+  <p class="cx errata" data-de="0" data-ate="0.24">Onde se lê <s>fuso</s>, <span class="j">leia-se</span> <b>confuso</b>.</p>
+  <div class="cx info" data-de="0.28" data-ate="0.6">
+    <p class="medida"><strong>1.674 km/h</strong></p>
+    <p>É a velocidade do chão no Equador. São 15 graus por hora, então bastavam 24 fatias, uma por gomo. Só que hora é política: existem 38 horários locais em uso.</p>
+  </div>
+  <div class="cx relogios" data-de="0.64" data-ate="2">
+    <p class="medida"><strong>Agora</strong></p>
+    <dl id="relogios"></dl>
+  </div>
+</div></section>
+
+<section class="cena" id="mercator" aria-labelledby="t-mercator"><div class="folha">
+  <h2 class="titulo" id="t-mercator">Mercador</h2>
+  <p class="cx errata" data-de="0" data-ate="0.3">Onde se lê <s>Mercator</s>, <span class="j">leia-se</span> <b>mercador</b>.</p>
+  <div class="cx info" data-de="0.34" data-ate="0.62">
+    <p>Para a casca caber no papel, os gomos têm que esticar, e quanto mais perto do polo, mais. Mercator fez essa conta em 1569 para navegador traçar rota, não para comparar tamanho.</p>
+    <p class="mais">O nome dele, em latim, é mercador mesmo. E foi ele quem chamou um livro de mapas de atlas pela primeira vez.</p>
+  </div>
+  <div class="cx info" data-de="0.66" data-ate="2">
+    <p class="medida"><strong>14 vezes</strong></p>
+    <p>No mapa, a Groenlândia parece do tamanho da África. Desça ela até o Equador e a conta aparece: cabem 14.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="norte" aria-labelledby="t-norte"><div class="folha">
+  <h2 class="titulo" id="t-norte">Sorte</h2>
+  <p class="cx errata" data-de="0" data-ate="0.34">Onde se lê <s>norte</s>, <span class="j">leia-se</span> <b>sorte</b>.</p>
+  <div class="cx info" data-de="0.4" data-ate="2">
+    <p class="medida"><strong>180°</strong></p>
+    <p>No espaço não tem em cima. O norte ganhou o topo do papel por costume de quem desenhava. Mapa medieval europeu punha o leste no alto, daí a palavra orientar. Al-Idrisi, em 1154, punha o sul.</p>
+    <p class="mais">Em maio de 2025 o IBGE publicou um mapa-múndi assim, de sul para cima.</p>
+  </div>
+</div></section>
+
+<section class="cena" id="indice" aria-labelledby="t-indice"><div class="folha">
+  <h2 class="titulo" id="t-indice">Gire</h2>
+  <div id="pinos"></div>
+  <div class="cx ficha" data-de="0" data-ate="2">
+    <p class="medida"><strong id="f-num">Gire o globo</strong></p>
+    <p id="f-txt">Arraste para o lado, ou escolha um extremo do planeta no índice.</p>
+  </div>
+  <div class="fichas" role="group" aria-label="Índice de extremos do planeta"></div>
+</div></section>
+
+<section class="cena" id="voce" aria-labelledby="t-voce"><div class="folha">
+  <h2 class="titulo" id="t-voce">Você estava aqui</h2>
+  <p class="cx errata" data-de="0" data-ate="0.26">Onde se lê você <s>está</s> aqui, <span class="j">leia-se</span> você <b>estava</b> aqui.</p>
+  <div class="cx voce" data-de="0.32" data-ate="2">
+    <p class="medida"><strong><span id="km">0</span> km</strong></p>
+    <p>É quanto a Terra já correu em volta do Sol desde que você abriu esta página. Todo alfinete de mapa mente.</p>
+    <form id="busca" autocomplete="off" role="search">
+      <label for="cidade">Onde você está?</label>
+      <input id="cidade" name="cidade" type="text" placeholder="Digite sua cidade" enterkeyhint="done" aria-controls="sugestoes" aria-autocomplete="list" spellcheck="false">
+      <ul id="sugestoes" hidden></ul>
+    </form>
+    <dl id="dados" hidden></dl>
+    <button class="botao" type="button" id="poster" hidden>Fazer meu pôster</button>
+  </div>
+</div></section>
+</main>
+
+<footer id="colofao">
+  <div class="erra">
+  <h2>Este atlas também erra</h2>
+  <ul class="erros">
+    <li>O relevo do Himalaia está esticado 30 vezes. Em escala, num globo de um metro, o Everest teria 0,7 milímetro.</li>
+    <li>A Pangeia é uma reconstrução: um modelo de placas publicado em 2019, bem testado, mas ninguém filmou.</li>
+    <li>A rota do fuselo passa pelos pontos divulgados. Entre um e outro, a linha é nossa.</li>
+    <li>O mar 65 metros mais alto usa o relevo de hoje. Sem o peso do gelo, o chão também subiria.</li>
+    <li>Pato e ave estão fora de escala. O pato ficaria do tamanho da França.</li>
+  </ul>
+  </div>
+  <div class="dados">
+  <h2>De onde vêm os dados</h2>
+  <ul class="fontes">
+    <li>Relevo e fundo do mar: <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">ETOPO 2022, NOAA</a>. Costas e gelo: <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</li>
+    <li>Placas e Pangeia: <a href="https://doi.org/10.1029/2018TC005462">Müller e outros, 2019</a>, licença CC BY. A velocidade do Recife saiu desse modelo.</li>
+    <li>Correntes: <a href="https://coastwatch.pfeg.noaa.gov/erddap/griddap/jplOscar.html">OSCAR</a>, média de 2011 a 2014. Vento: <a href="https://registry.opendata.aws/noaa-gfs-bdp-pds/">GFS, NOAA</a>, 22 de dezembro de 2026, 3h de Brasília.</li>
+    <li>Everest: <a href="https://www.ucl.ac.uk/mathematical-physical-sciences/news/2024/sep/river-pushing-mount-everests-peak">UCL e Nature Geoscience, 2024</a>. Mauna Kea e Chimborazo: <a href="https://oceanservice.noaa.gov/facts/highestpoint.html">NOAA</a>.</li>
+    <li>Gelo: <a href="https://science.nasa.gov/earth/explore/earth-indicators/ice-sheets">NASA</a> e <a href="https://www.egu.eu/news/100">Joughin e outros, 2014</a>. Corrente do Golfo: <a href="https://oceanservice.noaa.gov/facts/gulfstreamspeed.html">NOAA</a>.</li>
+    <li>Patos: <a href="https://en.wikipedia.org/wiki/Friendly_Floatees_spill">o naufrágio dos Friendly Floatees</a>. Fuselo: <a href="https://www.guinnessworldrecords.com/world-records/86385-longest-non-stop-migration-by-a-bird">Guinness</a>. Rajada: <a href="https://www.bom.gov.au/cyclone/history/olivia.shtml">serviço de meteorologia da Austrália</a>.</li>
+    <li>Extremos do índice: <a href="https://wmo.int/site/world-weather-and-climate-extremes-archive/domains/weather-or-climate-elements-and-characteristics">Organização Meteorológica Mundial</a>, calor, frio e chuva; NOAA, <a href="https://repository.library.noaa.gov/view/noaa/33477">Fossa das Marianas</a>, <a href="https://oceanservice.noaa.gov/facts/nemo.html">Ponto Nemo</a> e <a href="https://oceanexplorer.noaa.gov/facts/mid-ocean-ridge.html">dorsal</a>; <a href="https://www.guinnessworldrecords.com/world-records/highest-waterfall">Guinness</a>, Salto Ángel; <a href="https://www.detsi.qld.gov.au/great-barrier-reef/about">governo de Queensland</a>, Grande Barreira; <a href="https://environmentandsociety.org/node/2486">Environment &amp; Society Portal</a>, Baikal; <a href="https://www.geographyrealm.com/geography-facts-about-the-amazon-river/">Geography Realm</a>, Amazonas; <a href="https://jordantimes.com/news/local/experts-urge-immediate-intervention-save-drying-dead-sea">The Jordan Times</a>, Mar Morto.</li>
+    <li>Cair pelo centro da Terra em 38 minutos: <a href="https://arxiv.org/abs/1308.1342">Alexander Klotz</a>. Área da Antártida, com as plataformas de gelo, e distâncias da Ponta do Seixas e de Tristão da Cunha: conta nossa.</li>
+    <li>Horários locais: <a href="https://www.timeanddate.com/time/current-number-time-zones.html">timeanddate</a>. Mapa do IBGE: <a href="https://agenciabrasil.ebc.com.br/geral/noticia/2025-05/ibge-lanca-mapa-mundi-invertido-com-sul-no-topo">Agência Brasil</a>. Cidades: <a href="https://www.geonames.org/">GeoNames</a>, licença CC BY, e <a href="https://github.com/kelvins/municipios-brasileiros">Municípios Brasileiros</a>.</li>
+  </ul>
+  </div>
+  <div class="fim">
+  <div class="txt">
+  <p class="cred">Terra erra é um projeto conceitual. A letra dos títulos é a Climate Crisis, do jornal Helsingin Sanomat, desenhada com dados do gelo do Ártico: ela derrete de verdade, ano a ano, de 1979 a 2050. O texto usa Sofia Sans, da Lettersoup. As duas têm licença aberta.</p>
+  <p class="segredo">Um segredo: segure o dedo no globo e ele fura até o outro lado.</p>
+  </div>
+  <a class="volta-t" href="#capa" aria-label="Voltar ao começo"><i>T</i>ERRA<span>Voltar ao começo</span></a>
+  </div>
+</footer>
+<dialog id="ver" aria-label="Seu pôster">
+  <img alt="" width="1080" height="1920">
+  <div><button class="botao" type="button" id="ver-baixa">Baixar</button><button class="botao vazio" type="button" id="ver-fecha">Fechar</button><p id="ver-aviso" role="status"></p></div>
+</dialog>
+<script type="module" src="roteiro.js" onerror="document.documentElement.classList.add('sem-gl')"></script>
+</body>
+</html>
